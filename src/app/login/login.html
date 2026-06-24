@@ -1,0 +1,26 @@
+<div class="container mt-4" style="max-width: 400px;">
+  <h3>LoginUser</h3>
+  <form [formGroup]="loginForm" (ngSubmit)="loginUser()">
+    
+    <div class="form-group mb-3">
+      <label>UserName: </label>
+      <input name="userName" formControlName="userName" id="userName" class="form-control">
+      <div *ngIf="userName?.touched && userName?.dirty">
+        <div *ngIf="userName?.hasError('required')" class="text-danger">Code is Required</div>
+      </div>
+    </div>
+
+    <div class="form-group mb-3">
+      <label>Password : </label>
+      <input name="password" type="password" formControlName="password" id="password" class="form-control">
+      <div *ngIf="password?.touched && password?.dirty">
+        <div *ngIf="password?.hasError('required')" class="text-danger">Password is required</div>
+      </div>
+    </div>
+
+    <div>
+      <button type="submit" [disabled]="loginForm.invalid" class="btn btn-primary">Login</button>
+    </div>
+
+  </form>
+</div>

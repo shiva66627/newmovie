@@ -1,0 +1,47 @@
+<p>add-movie works!</p>
+<div class="container mt-4">
+
+  <h2 class="text-primary">Add Movie</h2>
+
+  <form [formGroup]="movieForm" (ngSubmit)="addMovie()">
+
+    <div class="mb-3">
+      <label class="form-label">Movie ID</label>
+      <input type="number" class="form-control" formControlName="movieId">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Movie Title</label>
+      <input type="text" class="form-control" formControlName="movieTitle">
+
+      
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Movie Genre</label>
+      <input type="text" class="form-control" formControlName="movieGenre">
+
+    </div>
+     <div class="mb-3">
+      <label class="form-label">Movie Rating</label>
+      <input type="text" class="form-control" formControlName="movieRating">
+
+    </div>
+     <div class="mb-3">
+      <label class="form-label">Movie Release Date</label>
+      <input type="text" class="form-control" formControlName="movieReleaseDate">
+
+    </div>
+     <div class="mb-3">
+      <label class="form-label">Movie Earnings</label>
+      <input type="text" class="form-control" formControlName="movieEarnings">
+
+    </div>
+
+    <button class="btn btn-success" type="submit" [disabled]="movieForm.invalid">
+      Add Movie
+    </button>
+
+  </form>
+
+</div>

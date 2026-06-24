@@ -1,0 +1,33 @@
+<h2>User List</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>User ID</th>
+            <th>Full Name</th>
+            <th>User Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let user of lstUser">
+            <td>{{ user.userId }}</td>
+            <td>{{ user.userFullName }}</td>
+            <td>{{ user.userName }}</td>
+            <td>{{ user.userEmail }}</td>
+            <td>{{ user.userPhone }}</td>
+            <td>{{ user.roleId === 0 ? 'Admin' : 'Member' }}</td>
+            <td>
+                <a [routerLink]="['/editUser', user.userId]">Edit</a>
+            </td>
+            <td>
+                <a [routerLink]="['/deleteUser', user.userId]">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>

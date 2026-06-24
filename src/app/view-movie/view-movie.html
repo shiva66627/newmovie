@@ -1,0 +1,45 @@
+<p>view-movie works!</p>
+<div class="container mt-4">
+
+  <h2 class="text-primary mb-3">View Movies</h2>
+
+  <table class="table table-bordered table-hover table-striped">
+
+    <thead class="table-dark">
+      <tr>
+        <th>Movie ID</th>
+        <th>Movie Title</th>
+        <th>Movie Genre</th>
+        <th>Movie Rating</th>
+        <th>Movie Release Date</th>
+        <th>Movie Earnings</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (movie of lstmovie; track movie.movieId) {
+        <tr>
+          <td>{{ movie.movieId }}</td>
+          <td>{{ movie.movieTitle }}</td>
+          <td>{{ movie.movieGenre}}</td>
+                    <td>{{ movie.movieRating}}</td>
+                              <td>{{ movie.movieReleaseDate| date:'dd-MM-yyyy'}}</td>
+                    <td>{{ movie.movieEarnings}}</td>
+
+
+<a [routerLink]="['/Editmovie', movie.movieId]" class="me-3 text-primary">
+  Edit
+</a>
+<a [routerLink]="['/Deletemovie', movie.movieId]" class="me-3 text-primary">
+  Delete
+</a>
+           
+          
+        </tr>
+      }
+    </tbody>
+
+  </table>
+
+</div>

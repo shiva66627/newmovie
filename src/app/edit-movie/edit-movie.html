@@ -1,0 +1,69 @@
+<p>edit-movie works!</p>
+
+<div class="container mt-4">
+
+  <h2 class="text-primary mb-3">Edit Movie</h2>
+
+  <form [formGroup]="movieForm" (ngSubmit)="editMovie()">
+
+    <div class="mb-3">
+      <label class="form-label">Movie ID</label>
+      <input
+        type="number"
+        class="form-control"
+        formControlName="movieId"
+        >
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Movie Title</label>
+      <input
+        type="text"
+        class="form-control"
+        formControlName="movieTitle"
+        >
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Movie Genre</label>
+      <input
+        type="text"
+        class="form-control"
+        formControlName="movieGenre"
+        >
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Movie Rating</label>
+      <input
+        type="number"
+        class="form-control"
+        formControlName="movieRating">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Movie Release Date</label>
+      <input
+        type="date"
+        class="form-control"
+        formControlName="movieReleaseDate">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Movie Earnings</label>
+      <input
+        type="number"
+        class="form-control"
+        formControlName="movieEarnings">
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="movieForm.invalid">
+      Update Movie
+    </button>
+
+  </form>
+
+</div>

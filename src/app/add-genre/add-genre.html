@@ -1,0 +1,38 @@
+<div class="container mt-4">
+
+  <h2 class="text-primary">Add Genre</h2>
+
+  <form [formGroup]="genreForm" (ngSubmit)="addGenre()">
+
+    <div class="mb-3">
+      <label class="form-label">Genre ID</label>
+      <input type="number" class="form-control" formControlName="genreId">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Genre Code</label>
+      <input type="text" class="form-control" formControlName="genreCode">
+
+      <small class="text-danger"
+        *ngIf="genreCode.invalid && genreCode.touched">
+        Genre Code is required and must contain exactly 3 letters.
+      </small>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Genre Description</label>
+      <input type="text" class="form-control" formControlName="genreDesc">
+
+      <small class="text-danger"
+        *ngIf="genreDesc.invalid && genreDesc.touched">
+        Genre Description must contain at least 5 characters.
+      </small>
+    </div>
+
+    <button class="btn btn-success" type="submit" [disabled]="genreForm.invalid">
+      Add Genre
+    </button>
+
+  </form>
+
+</div>

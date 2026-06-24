@@ -1,0 +1,37 @@
+<div class="container mt-4">
+
+  <h2 class="text-primary mb-3">View Genres</h2>
+
+  <table class="table table-bordered table-hover table-striped">
+
+    <thead class="table-dark">
+      <tr>
+        <th>Genre ID</th>
+        <th>Genre Code</th>
+        <th>Genre Description</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (genre of lstGenre; track genre.genreId) {
+        <tr>
+          <td>{{ genre.genreId }}</td>
+          <td>{{ genre.genreCode }}</td>
+          <td>{{ genre.genreDesc }}</td>
+          <td>
+<a [routerLink]="['/Editgenre', genre.genreId]" class="me-3 text-primary">
+  Edit
+</a>
+<a [routerLink]="['/Deletegenre', genre.genreId]" class="me-3 text-primary">
+  Delete
+</a>
+           
+          </td>
+        </tr>
+      }
+    </tbody>
+
+  </table>
+
+</div>

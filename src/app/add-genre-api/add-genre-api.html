@@ -1,0 +1,26 @@
+<div class="container mt-4">
+  <h2 class="text-primary">Add Genre (API)</h2>
+
+  <form #genreForm="ngForm" (ngSubmit)="addGenre()">
+    <div class="mb-3">
+      <label class="form-label">Genre Code (Max 5 characters)</label>
+      <input type="text" class="form-control" [(ngModel)]="genre.genreCode" name="genreCode" required maxlength="5" #code="ngModel">
+      <div *ngIf="code.invalid && (code.dirty || code.touched)" class="text-danger small">
+        Genre Code is required and must be 5 characters or fewer.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Genre Description</label>
+      <input type="text" class="form-control" [(ngModel)]="genre.genreDesc" name="genreDesc" required minlength="5" #desc="ngModel">
+      <div *ngIf="desc.invalid && (desc.dirty || desc.touched)" class="text-danger small">
+        Genre Description is required and must be at least 5 characters.
+      </div>
+    </div>
+
+    <button class="btn btn-success" type="submit" [disabled]="genreForm.invalid">
+      Add Genre
+    </button>
+    <a routerLink="/ViewgenreApi" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</div>

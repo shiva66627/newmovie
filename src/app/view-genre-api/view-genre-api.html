@@ -1,0 +1,45 @@
+<p>view-genre-api works!</p>
+<div class="container mt-4">
+    <h2 class="text-center text-primary mb-4">View Genres</h2>
+ 
+    <div class="mb-3">
+        <a routerLink="/add-genre-api" class="btn btn-success">Add Genre</a>
+    </div>
+ 
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Genre ID</th>
+                <th>Genre Code</th>
+                <th>Genre Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (genres$ | async; as genres) {
+                @for (genre of genres; track genre.genreId) {
+                    <tr>
+                        <td>{{ genre.genreId }}</td>
+                        <td>{{ genre.genreCode }}</td>
+                        <td>{{ genre.genreDesc }}</td>
+                        <td>
+                            <a [routerLink]="['/edit-genre-api', genre.genreId]" class="btn btn-warning btn-sm me-2">Edit</a>
+                            <a [routerLink]="['/delete-genre-api', genre.genreId]" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                }
+               
+                @if (genres.length === 0) {
+                    <tr>
+                        <td colspan="4" class="text-center text-danger">No Genres Found</td>
+                    </tr>
+                }
+            } @else {
+                <tr>
+                    <td colspan="4" class="text-center">Loading...</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+ 

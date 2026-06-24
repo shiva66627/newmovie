@@ -1,0 +1,53 @@
+<div class="container mt-4">
+
+  <h2 class="text-primary mb-3">Edit Genre</h2>
+
+  <form [formGroup]="genreForm" (ngSubmit)="editGenre()">
+
+    <div class="mb-3">
+      <label class="form-label">Genre ID</label>
+      <input
+        type="number"
+        class="form-control"
+        formControlName="genreId"
+        readonly>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Genre Code</label>
+      <input
+        type="text"
+        class="form-control"
+        formControlName="genreCode">
+
+      @if(genreCode.invalid && genreCode.touched){
+        <div class="text-danger">
+          Genre Code must contain exactly 3 letters.
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Genre Description</label>
+      <input
+        type="text"
+        class="form-control"
+        formControlName="genreDesc">
+
+      @if(genreDesc.invalid && genreDesc.touched){
+        <div class="text-danger">
+          Genre Description must contain at least 5 characters.
+        </div>
+      }
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="genreForm.invalid">
+      Update Genre
+    </button>
+
+  </form>
+
+</div>
